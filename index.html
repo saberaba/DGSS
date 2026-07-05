@@ -2,10 +2,14 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-color=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Mobile Cyber-Dashboard - Cdt. Saber Aballagh</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    
+    <!-- ICONE DE L'ONGLET (FAVICON) -->
+    <link rel="icon" type="image/png" href="Logo1.png">
+    <link rel="apple-touch-icon" href="Logo1.png">
     
     <style>
         :root {
@@ -178,12 +182,28 @@
 <body>
 
     <header class="mobile-header">
-        <h2>
-            <i class="fa-solid fa-user-gear" style="color: var(--rank-gold);"></i> 
-            SABER ABALLAGH 
-            <span class="rank-tag">OFFICIER SUPÉRIEUR</span>
-        </h2>
-        <p>BRIGADE 8 | COMMANDEMENT GLOBAL | ID: MA601848</p>
+        <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 12px;">
+            <!-- Affichage optimisé de Logo1.png -->
+            <img src="Logo1.png" alt="Brigade 8" style="
+                width: 55px; 
+                height: 60px; 
+                object-fit: contain; 
+                image-rendering: -webkit-optimize-contrast; 
+                image-rendering: crisp-edges;
+                filter: contrast(1.15) brightness(1.1) drop-shadow(0 0 6px rgba(255, 183, 3, 0.35)); 
+                border: 1px solid rgba(255, 183, 3, 0.3); 
+                padding: 2px; 
+                background: #0d1324; 
+                border-radius: 6px;
+            ">
+            <div>
+                <h2 style="margin: 0;">
+                    SABER ABALLAGH 
+                    <span class="rank-tag">OFFICIER SUPÉRIEUR</span>
+                </h2>
+                <p style="margin: 2px 0 0 0;">BRIGADE 8 | COMMANDEMENT GLOBAL | ID: MA601848</p>
+            </div>
+        </div>
         
         <div class="countdown-container">
             <i class="fa-solid fa-clock-rotate-left"></i> 
@@ -230,7 +250,7 @@
                 <div class="team-member" id="mehdi-row" onclick="loadMehdiData()">
                     <span class="team-name">Morad benkouki</span><span class="team-role probation">Stagiaire (Essai)</span>
                 </div>
-                <!-- AJOUT CANDIDAT ADAM BOUMKOUK -->
+                <!-- CANDIDAT ADAM BOUMKOUK -->
                 <div class="team-member" id="adam-row" onclick="loadAdamData()">
                     <span class="team-name">Adam Boumkouk</span><span class="team-role candidate">ID: E854478 (Candidat)</span>
                 </div>
@@ -418,7 +438,6 @@
             document.getElementById('history-table-body').innerHTML = `<tr><td colspan="3" style="text-align:center; color: var(--stage-purple); padding:20px;">[ALERTE] AUCUNE MISSION ARCHIVÉE - AGENT EN PÉRIODE D'ESSAI</td></tr>`;
         }
 
-        // --- DOSSIER DE RECRUTEMENT ADAM BOUMKOUK ---
         function loadAdamData() {
             document.querySelectorAll('.team-member').forEach(e => {
                 if(e.id === "adam-row") e.classList.add('active');
@@ -457,3 +476,4 @@
     </script>
 </body>
 </html>
+
