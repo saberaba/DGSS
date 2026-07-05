@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-color=1.0, user-scalable=no">
+    <title>Mobile Cyber-Dashboard - Cdt. Saber Aballagh</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-dark: #0a0f1d;
+            --neon-blue: #00f0ff;
+            --neon-red: #ff0055;
+            --neon-green: #39ff14;
+            --rank-gold: #ffb703;
+            --stage-purple: #bd93f9;
+            --candidate-orange: #ff79c6;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: #e2e8f0;
+            font-family: 'Share Tech Mono', monospace;
+            padding: 10px;
+        }
+
+        .mobile-header {
+            border-left: 3px solid var(--rank-gold);
+            background: #111827;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+
+        .mobile-header h2 { 
+            font-family: 'Orbitron'; 
+            color: #fff; 
+            font-size: 15px; 
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .rank-tag {
+            font-size: 9px;
+            background: rgba(255, 183, 3, 0.15);
+            color: var(--rank-gold);
+            padding: 2px 6px;
+            border: 1px solid var(--rank-gold);
+            border-radius: 3px;
+        }
+
+        .mobile-header p { font-size: 11px; color: #64748b; margin-top: 4px; }
+
+        .countdown-container {
+            margin-top: 10px;
+            padding-top: 8px;
+            border-top: 1px dashed rgba(255, 255, 255, 0.1);
+            font-size: 12px;
+            color: var(--neon-blue);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        #countdown-timer {
+            font-weight: bold;
+            color: var(--neon-red);
+            font-family: 'Orbitron', sans-serif;
+            letter-spacing: 1px;
+        }
+
+        .mobile-grid { display: flex; flex-direction: column; gap: 15px; }
+
+        .card {
+            background: #111827;
+            padding: 15px;
+            border: 1px solid rgba(0, 240, 255, 0.2);
+            border-radius: 8px;
+        }
+
+        .section-title {
+            font-family: 'Orbitron';
+            color: white;
+            font-size: 13px;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #334155;
+            padding-bottom: 5px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .stats-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .stat-item { background: #1e293b; padding: 10px; text-align: center; border-radius: 4px; }
+        .stat-val { font-size: 20px; font-weight: bold; color: var(--neon-blue); }
+
+        .notif {
+            background: rgba(255, 0, 85, 0.05);
+            border-left: 3px solid var(--neon-red);
+            padding: 10px;
+            margin-bottom: 10px;
+            transition: all 0.2s ease;
+        }
+
+        .clickable-mission {
+            cursor: pointer;
+        }
+        .clickable-mission:active {
+            background: rgba(255, 183, 3, 0.1) !important;
+            border-color: var(--rank-gold) !important;
+        }
+
+        .profile-intel-box {
+            background: #0f172a;
+            border: 1px dashed var(--neon-red);
+            padding: 12px;
+            margin-top: 8px;
+            border-radius: 4px;
+            display: none;
+        }
+        .intel-line {
+            font-size: 11px;
+            margin-bottom: 5px;
+            border-bottom: 1px dashed rgba(255,255,255,0.05);
+            padding-bottom: 3px;
+        }
+        .intel-label { color: var(--neon-blue); font-weight: bold; }
+        .intel-warning { color: #f43f5e; font-style: italic; }
+        
+        .social-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: rgba(255,255,255,0.05);
+            padding: 2px 6px;
+            border-radius: 3px;
+            margin-right: 5px;
+            font-size: 10px;
+            color: #fff;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .social-tag i { color: var(--neon-blue); }
+
+        .team-list { display: flex; flex-direction: column; gap: 8px; }
+        .team-member {
+            background: #1e293b;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 12px;
+            border-radius: 6px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+        }
+        .team-member.active { border-color: var(--neon-blue); background: rgba(0, 240, 255, 0.05); }
+        .team-name { font-weight: bold; color: #fff; font-size: 13px; }
+        .team-role { font-size: 10px; color: var(--neon-blue); text-transform: uppercase;}
+        .team-role.probation { color: var(--stage-purple); }
+        .team-role.candidate { color: var(--candidate-orange); }
+
+        .table-wrapper { max-height: 250px; overflow-y: auto; border: 1px solid rgba(255, 255, 255, 0.05); }
+        table { width: 100%; font-size: 11px; border-collapse: collapse; }
+        th { color: var(--neon-blue); text-align: left; padding: 8px 5px; background: #1f2937; position: sticky; top: 0; }
+        td { padding: 8px 5px; border-bottom: 1px solid #1e293b; }
+
+        .reset-btn {
+            background: none;
+            border: 1px solid var(--rank-gold);
+            color: var(--rank-gold);
+            padding: 4px 8px;
+            font-family: 'Share Tech Mono';
+            font-size: 10px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="mobile-header">
+        <h2>
+            <i class="fa-solid fa-user-gear" style="color: var(--rank-gold);"></i> 
+            SABER ABALLAGH 
+            <span class="rank-tag">OFFICIER SUPÉRIEUR</span>
+        </h2>
+        <p>BRIGADE 8 | COMMANDEMENT GLOBAL | ID: MA601848</p>
+        
+        <div class="countdown-container">
+            <i class="fa-solid fa-clock-rotate-left"></i> 
+            <span>TEMPS RESTANT :</span>
+            <span id="countdown-timer">00j 00h 00m 00s</span>
+        </div>
+    </header>
+
+    <div class="mobile-grid">
+        
+        <div class="card">
+            <div class="section-title">
+                <span>GOUVERNANCE UNITÉ B8</span>
+                <button class="reset-btn" onclick="showGlobalData()">VUE GLOBALE</button>
+            </div>
+            <div id="target-title" style="font-size: 12px; color: var(--rank-gold); margin-bottom: 10px; font-weight: bold;">
+                [+] AFFICHAGE : UNITÉ GLOBALE B8
+            </div>
+            <div class="team-list">
+                <div class="team-member" onclick="loadAgentData('Chaimaa Benzakri', 'Officier')">
+                    <span class="team-name">Chaimaa Benzakri</span><span class="team-role">Officier</span>
+                </div>
+                <div class="team-member" onclick="loadAgentData('Mohamed Najhi', 'Inspecteur')">
+                    <span class="team-name">Mohamed Najhi</span><span class="team-role">Inspecteur</span>
+                </div>
+                <div class="team-member" onclick="loadAgentData('Zakaria Labrad', 'Inspecteur')">
+                    <span class="team-name">Zakaria Labrad</span><span class="team-role">Inspecteur</span>
+                </div>
+                <div class="team-member" onclick="loadAgentData('Anis Sahraoui', 'Inspecteur')">
+                    <span class="team-name">Anis Sahraoui</span><span class="team-role">Inspecteur</span>
+                </div>
+                <div class="team-member" onclick="loadAgentData('Soulaimane Lakhal', 'Détecteur')">
+                    <span class="team-name">Soulaimane Lakhal</span><span class="team-role">Détecteur</span>
+                </div>
+                <div class="team-member" onclick="loadAgentData('Yassmine Chamssi', 'Détecteur')">
+                    <span class="team-name">Yassmine Chamssi</span><span class="team-role">Détecteur</span>
+                </div>
+                <div class="team-member" onclick="loadAgentData('Salim Malih', 'Détecteur')">
+                    <span class="team-name">Salim Malih</span><span class="team-role">Détecteur</span>
+                </div>
+                <div class="team-member" onclick="loadAgentData('Achraf Jal', 'Détecteur')">
+                    <span class="team-name">Achraf Jal</span><span class="team-role">Détecteur</span>
+                </div>
+                <div class="team-member" id="mehdi-row" onclick="loadMehdiData()">
+                    <span class="team-name">Morad benkouki</span><span class="team-role probation">Stagiaire (Essai)</span>
+                </div>
+                <!-- AJOUT CANDIDAT ADAM BOUMKOUK -->
+                <div class="team-member" id="adam-row" onclick="loadAdamData()">
+                    <span class="team-name">Adam Boumkouk</span><span class="team-role candidate">ID: E854478 (Candidat)</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="stats-row">
+            <div class="stat-item">
+                <div class="stat-val" id="stat-total">42</div>
+                <div style="font-size: 9px;" id="label-total">MISSIONS EFF.</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-val" style="color: var(--neon-red);" id="stat-active">05</div>
+                <div style="font-size: 9px;" id="label-active">ALERTES ACTUELLES</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="section-title" id="active-title">MISSIONS ACTUELLES EN COURS <i class="fa-solid fa-bell"></i></div>
+            <div id="active-missions-container">
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="section-title">REGISTRE DES ARCHIVES <i class="fa-solid fa-box-archive"></i></div>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr><th>ID</th><th>CIBLE SÉCURISÉE</th><th>STATUT</th></tr>
+                    </thead>
+                    <tbody id="history-table-body">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        const targetDate = new Date("July 6, 2026 00:45:00").getTime();
+
+        const countdownFunction = setInterval(function() {
+            const now = new Date().getTime();
+            const distance = targetDate - now;
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            const format = (num) => String(num).padStart(2, '0');
+
+            document.getElementById("countdown-timer").innerHTML = 
+                format(days) + "j " + format(hours) + "h " + format(minutes) + "m " + format(seconds) + "s";
+
+            if (distance < 0) {
+                clearInterval(countdownFunction);
+                document.getElementById("countdown-timer").innerHTML = "TERMINÉ / VERROUILLÉ";
+                document.getElementById("countdown-timer").style.color = "var(--neon-green)";
+            }
+        }, 1000);
+
+        const baseMissions = [
+            "Grid-Alpha Server", "Mainframe DB-MA", "Cloud Proxy-8", "Firewall Nord-Sub", "Sat-Com Link B", 
+            "Gateway Central", "DNS Sec-Root", "Node Quantum-A", "Hydro-8 SCADA", "Backup Unit-01", 
+            "Comm-Encryptor", "Switch-Core 12", "API Border-Check", "Terminal HQ-Alpha", "Data-Vault Zero", 
+            "Grid-Beta Relais", "VoIP Cipher Room", "Proxy Outpost 4", "Drone Control-B8", "IoT Monitor City", 
+            "Mainframe DB-2", "Sat-B8 Quantum", "CCTV Net Brigade", "Auth Server West", "Node Cyber-Air", 
+            "Core-Router S3", "Storage Array E", "Laser-Link Comm", "Crypto-Key Gen", "Mobile-Net Sec", 
+            "Bio-Lock System", "HVAC Center B8", "Log Analyzer v2", "Grid-Gamma Link", "Terminal Field-09", 
+            "Border Router S", "Kernel Shield B8", "SIEM Engine Main", "Database Crypt-X", "Mainframe Subnet", 
+            "Sat-Link Alpha", "Initial Setup B8"
+        ];
+
+        const globalActive = [
+            { id: "#MS-4205", p: "CRITIQUE", t: "Menace APT - Réseau National" },
+            { id: "#MS-4204", p: "HAUTE", t: "Brute Force - SAS Biométrique B8" },
+            { id: "#MS-4203", p: "MOYENNE", t: "Campagne Phishing - Sous-Officiers" },
+            { id: "#MS-4202", p: "HAUTE", t: "Sandbox Payload - Reverse Eng." },
+            { id: "#MS-4200", p: "BASSE", t: "Audit Routeur Frontal Nord" }
+        ];
+
+        function showGlobalData() {
+            document.querySelectorAll('.team-member').forEach(e => e.classList.remove('active'));
+            document.getElementById('target-title').innerText = "[+] AFFICHAGE : UNITÉ GLOBALE B8";
+            document.getElementById('active-title').innerHTML = 'MISSIONS ACTUELLES EN COURS <i class="fa-solid fa-bell"></i>';
+            document.getElementById('stat-total').innerText = "42";
+            document.getElementById('stat-active').innerText = "05";
+            document.getElementById('label-total').innerText = "MISSIONS EFF.";
+            document.getElementById('label-active').innerText = "ALERTES ACTUELLES";
+            
+            let actHtml = "";
+            globalActive.forEach(m => {
+                actHtml += `<div class="notif"><div style="font-size: 9px; color: var(--neon-red);">${m.id} | ${m.p}</div><div style="font-size: 11px; font-weight:bold;">${m.t}</div></div>`;
+            });
+            document.getElementById('active-missions-container').innerHTML = actHtml;
+
+            let histHtml = "";
+            baseMissions.forEach((m, idx) => {
+                histHtml += `<tr><td>#${4201 - idx}</td><td>${m}</td><td style="color:var(--neon-green)">RESOLU</td></tr>`;
+            });
+            document.getElementById('history-table-body').innerHTML = histHtml;
+        }
+
+        function loadAgentData(name, role) {
+            document.querySelectorAll('.team-member').forEach(e => {
+                if(e.querySelector('.team-name').innerText === name) e.classList.add('active');
+                else e.classList.remove('active');
+            });
+
+            document.getElementById('target-title').innerText = `[⚡] AGENT CIBLÉ : ${name.toUpperCase()} (${role})`;
+            document.getElementById('active-title').innerHTML = 'MISSIONS ACTUELLES EN COURS <i class="fa-solid fa-bell"></i>';
+            document.getElementById('label-total').innerText = "MISSIONS EFF.";
+            document.getElementById('label-active').innerText = "EN COURS";
+            
+            let randomCompleted = Math.floor(Math.random() * 15) + 5; 
+            document.getElementById('stat-total').innerText = randomCompleted;
+            document.getElementById('stat-active').innerText = "01";
+
+            document.getElementById('active-missions-container').innerHTML = `
+                <div class="notif" style="border-left-color: var(--neon-blue)">
+                    <div style="font-size: 9px; color: var(--neon-blue);">#ACT-2026 | ASSIGNÉ PAR SABER</div>
+                    <div style="font-size: 11px; font-weight:bold;">Contrôle périmétrique & Analyse sous-secteur</div>
+                </div>
+            `;
+
+            let histHtml = "";
+            for(let i=0; i<randomCompleted; i++) {
+                histHtml += `<tr><td>#AG-${4100 + i}</td><td>Sous-système sécurisé #${i+1}</td><td style="color:var(--neon-green)">SUCCÈS</td></tr>`;
+            }
+            document.getElementById('history-table-body').innerHTML = histHtml;
+        }
+
+        function loadMehdiData() {
+            document.querySelectorAll('.team-member').forEach(e => {
+                if(e.id === "mehdi-row") e.classList.add('active');
+                else e.classList.remove('active');
+            });
+
+            document.getElementById('target-title').innerText = `[⚡] INTERFACE STAGIAIRE : MEHDI BEN SADDIK (PÉRIODE D'ESSAI)`;
+            document.getElementById('active-title').innerHTML = '4 MISSIONS ASSIGNÉES (PAS ENCORE EFFECTUÉES) <i class="fa-solid fa-hourglass-half" style="color:var(--rank-gold)"></i>';
+            
+            document.getElementById('stat-total').innerText = "00";
+            document.getElementById('label-total').innerText = "MISSIONS EFF.";
+            document.getElementById('stat-active').innerText = "04";
+            document.getElementById('label-active').innerText = "EN ATTENTE";
+
+            document.getElementById('active-missions-container').innerHTML = `
+                <div class="notif clickable-mission" style="border-left-color: var(--rank-gold); background: rgba(255,183,3,0.03);" onclick="toggleWalidIntel()">
+                    <div style="font-size: 9px; color: var(--rank-gold); font-weight: bold; display:flex; justify-content:space-between;">
+                        <span>[TERRAIN - OP-01] INTERACTIF</span>
+                        <span>CLIQUEZ POUR FINGERPRINT <i class="fa-solid fa-fingerprint"></i></span>
+                    </div>
+                    <div style="font-size: 11px; font-weight:bold; color:#fff; margin-top:2px;">Accompagnement et protection des menaces probables pour Walid Mahmoud (connu sous le nom de Walid Brezy).</div>
+                    
+                    <div id="walid-intel-box" class="profile-intel-box">
+                        <div class="intel-line"><span class="intel-label">Nom & Prénom :</span> Walid Mahmoud</div>
+                        <div class="intel-line"><span class="intel-label">Âge :</span> 21 ans</div>
+                        <div class="intel-line"><span class="intel-label">Adresse :</span> Hermitage numéro 13, Casablanca Anfa</div>
+                        <div class="intel-line"><span class="intel-label">Double Nationalité :</span> Marocain / Égyptien</div>
+                        <div class="intel-line"><span class="intel-label">Études :</span> ESCA 2ème année</div>
+                        <div class="intel-line"><span class="intel-label">Intérêts :</span> Sport, soirée, voyage</div>
+                        <div class="intel-line">
+                            <span class="intel-label">Réseaux Sociaux :</span> 
+                            <span class="social-tag"><i class="fa-brands fa-instagram"></i> @walidbrezy</span>
+                            <span class="social-tag"><i class="fa-brands fa-tiktok"></i> @walidbrezy</span>
+                        </div>
+                        <div class="intel-line" style="border:none;"><span class="intel-label">Motif Alerte :</span> <span class="intel-warning">Un groupe de personnes âgées manifeste un intérêt ciblé à son égard à des fins d'exploitation / prostitution.</span></div>
+                    </div>
+                </div>
+                <div class="notif" style="border-left-color: var(--rank-gold); background: rgba(255,183,3,0.03);">
+                    <div style="font-size: 9px; color: var(--rank-gold); font-weight: bold;">[TERRAIN - OP-02] EN ATTENTE D'EXECUTION</div>
+                    <div style="font-size: 11px; font-weight:bold; color:#fff;">Détection des fuites cyber-renseignement liées au groupe étranger opérant dans le réseau de prostitution à Agadir.</div>
+                </div>
+                <div class="notif" style="border-left-color: var(--neon-blue);">
+                    <div style="font-size: 9px; color: var(--neon-blue);">[TECHNIQUE - LAB-01] CRÉATION CODE DE SÉCURITÉ</div>
+                    <div style="font-size: 11px; font-weight:bold;">Analyse forensique d'un dump mémoire infecté par un malware furtif persistant.</div>
+                </div>
+                <div class="notif" style="border-left-color: var(--neon-blue);">
+                    <div style="font-size: 9px; color: var(--neon-blue);">[TECHNIQUE - LAB-02] INFRASTRUCTURE CODE</div>
+                    <div style="font-size: 11px; font-weight:bold;">Durcissement applicatif des routeurs frontaux radio tactiques chiffrés de la Brigade 8.</div>
+                </div>
+            `;
+
+            document.getElementById('history-table-body').innerHTML = `<tr><td colspan="3" style="text-align:center; color: var(--stage-purple); padding:20px;">[ALERTE] AUCUNE MISSION ARCHIVÉE - AGENT EN PÉRIODE D'ESSAI</td></tr>`;
+        }
+
+        // --- DOSSIER DE RECRUTEMENT ADAM BOUMKOUK ---
+        function loadAdamData() {
+            document.querySelectorAll('.team-member').forEach(e => {
+                if(e.id === "adam-row") e.classList.add('active');
+                else e.classList.remove('active');
+            });
+
+            document.getElementById('target-title').innerText = `[⚡] DOSSIER DE RECRUTEMENT : ADAM BOUMKOUK (ID: E854478)`;
+            document.getElementById('active-title').innerHTML = 'STATUT DE CANDIDATURE <i class="fa-solid fa-spinner fa-spin" style="color:var(--candidate-orange)"></i>';
+            
+            document.getElementById('stat-total').innerText = "00";
+            document.getElementById('label-total').innerText = "ANCIENNETÉ B8";
+            document.getElementById('stat-active').innerText = "PENDING";
+            document.getElementById('label-active').innerText = "STATUT ENQUÊTE";
+
+            document.getElementById('active-missions-container').innerHTML = `
+                <div class="notif" style="border-left-color: var(--candidate-orange); background: rgba(255,121,198,0.03);">
+                    <div style="font-size: 9px; color: var(--candidate-orange); font-weight: bold;">[PROCESSUS D'EMBAUCHE] STATUT : EN COURS DE TRAITEMENT</div>
+                    <div style="font-size: 11px; font-weight:bold; color:#fff; margin-top:4px;">L'analyse des antécédents, l'accréditation de sécurité niveau 2 et la validation du profil cyber sont actuellement menées par le haut commandement.</div>
+                </div>
+            `;
+
+            document.getElementById('history-table-body').innerHTML = `<tr><td colspan="3" style="text-align:center; color: var(--candidate-orange); padding:20px;">[RECRUTEMENT] REGISTRE INTERNE BLOQUÉ - EN ATTENTE DE VALIDATION GOUVERNEMENTALE</td></tr>`;
+        }
+
+        function toggleWalidIntel() {
+            const box = document.getElementById('walid-intel-box');
+            if (box.style.display === "block") {
+                box.style.display = "none";
+            } else {
+                box.style.display = "block";
+            }
+            event.stopPropagation();
+        }
+
+        window.onload = showGlobalData;
+    </script>
+</body>
+</html>
